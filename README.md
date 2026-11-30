@@ -1,112 +1,117 @@
 # Git Workflow and Basic Commands
 
-This project demonstrates a practical Git and GitHub workflow, including branching,
-commits, remote synchronization, merge conflicts, Pull Requests, Issues, Releases,
+This project demonstrates a practical Git and GitHub workflow, including repository
+setup, initial commits, branching, feature development, remote synchronization,
+GitHub pushes, Pull Requests, collaboration, merge conflicts, Issues, Releases,
 and branch protection.
 
-## Project purpose
+## Repository Setup and Initial Commit
 
-The project contains a simple Python greeting application. It accepts a name as a
-command-line argument and prints a greeting and farewell message.
+I created a local Git repository and initialized it with `git init`. I then created
+the project files, staged them with `git add`, and recorded the first snapshot with
+`git commit`.
 
-## Project contents
+The initial commit included the project README, a Python application entry point,
+and a `.gitignore` file. The `.gitignore` prevents unnecessary files such as Python
+cache folders, secret files, and editor settings from being tracked in the repository.
 
-- `README.md`: project documentation
-- `.gitignore`: ignores Python cache files, secrets, and editor artifacts
-- `docs/workflow.md`: Git workflow notes
-- `src/app.py`: greeting application entry point
-- `docs/screenshots/branch-protection-main.png`: branch protection evidence
-- `docs/submission-evidence.md`: links to the repository's GitHub artifacts
+I connected the local repository to GitHub using a remote named `origin`. This made
+it possible to push local commits to the GitHub repository and share the project
+history online.
 
-## Getting started
+## Branching and Feature Work
 
-Run the application with:
+A branch is an independent line of development in a Git repository. Branching allows
+you to work on a new feature, bug fix, or documentation update without directly
+changing the stable `main` branch.
 
-```bash
-python3 src/app.py Victor
-```
+In this project, I created a feature branch called `feature/add-cli-greeting`. I used
+this branch to add a farewell message feature to the greeting application.
 
-Expected output:
+The branching workflow was:
 
-```text
-Welcome, Victor!
-Goodbye, Victor!
-```
+1. I stayed on the stable `main` branch.
+2. I created a new feature branch with `git checkout -b feature/add-cli-greeting`.
+3. I made changes to `src/app.py`.
+4. I staged the changes with `git add`.
+5. I committed the changes with a descriptive commit message.
+6. I pushed the feature branch to GitHub with `git push -u origin feature/add-cli-greeting`.
+7. I opened a Pull Request to propose merging the feature into `main`.
 
-## Branching and feature work
+Feature branches keep unfinished or experimental work separate from `main`. This means
+`main` can remain stable while new functionality is being developed. After the feature
+is reviewed and merged, the feature branch can be deleted.
 
-A branch is an independent line of development. It lets you work on a new feature
-without changing the stable `main` branch until the work is ready.
+## Remote Sync and GitHub Push
 
-In this project:
+A remote repository is a version of the project stored on GitHub. In this project, the
+remote repository is called `origin`.
 
-1. `main` is the stable branch.
-2. I created `feature/add-cli-greeting` for the farewell feature.
-3. I made small commits on the feature branch.
-4. I pushed the branch to GitHub.
-5. I opened a Pull Request to propose merging the feature into `main`.
+`git push` sends local commits from the local repository to GitHub. Before pushing, the
+changes must first be committed locally. A push does not upload unsaved or unstaged
+changes; it uploads commits that already exist in the local Git history.
 
-A feature branch keeps experimental or incomplete work separate from `main`.
-If something goes wrong, `main` still contains the last known stable version.
-After the feature is reviewed and merged, the feature branch can be deleted.
+`git pull` downloads new commits from GitHub and updates the local branch. This keeps
+the local repository synchronized with the remote repository. I used `git pull origin main`
+after merging Pull Requests on GitHub so that my local `main` branch contained the latest
+changes.
 
-## Remote sync and GitHub push
+`git fetch` downloads changes from the remote repository but does not automatically merge
+them into the local branch. `git status` shows whether the local branch is ahead of,
+behind, or in sync with its remote counterpart.
 
-A remote repository is a copy of the project hosted on GitHub. In this project,
-the remote is named `origin`.
+In this project, I pushed feature branches and documentation updates to GitHub. After
+merging Pull Requests, I pulled the updated `main` branch locally to ensure that my local
+copy matched the remote repository.
 
-- `git remote add origin <repository-url>` connects a local repository to GitHub.
-- `git push` sends local commits to the remote repository.
-- `git pull` downloads new commits from the remote repository and updates the local branch.
-- `git fetch` downloads remote changes but does not automatically merge them.
-- `git status` shows whether the local branch is ahead of, behind, or in sync with the remote.
+## Pull Request and Collaboration Workflow
 
-Before pushing, I committed my changes locally. After pushing, the same history was
-available on GitHub. Before continuing work, I used `git pull origin main` to make
-sure my local `main` branch matched the remote `main` branch.
+A Pull Request (PR) is a request to merge changes from one branch into another branch.
+It is commonly used to propose changes from a feature branch into the `main` branch.
 
-## Pull request and collaboration workflow
+A Pull Request allows collaborators to review the changes before they are merged. Reviewers
+can inspect the changed files, leave comments, suggest improvements, request changes, and
+approve the work. This makes collaboration safer because changes are discussed before they
+become part of the main project.
 
-A Pull Request (PR) is a request to merge changes from one branch into another.
-It lets teammates review the changes, leave comments, request changes, and approve
-or merge the work.
-
-In this project, I used this workflow:
+In this project, I used the following Pull Request workflow:
 
 1. Created a feature branch.
-2. Made and committed changes.
-3. Pushed the branch to GitHub.
+2. Made and committed changes on the feature branch.
+3. Pushed the feature branch to GitHub.
 4. Opened a Pull Request from `feature/add-cli-greeting` into `main`.
-5. Reviewed the changed files in the PR.
-6. Merged the PR into `main`.
+5. Reviewed the changed files in the Pull Request.
+6. Merged the Pull Request into `main`.
 7. Pulled the updated `main` branch locally.
 
-I also practiced the fork-based collaboration workflow. I forked
-`octocat/Spoon-Knife`, created a branch in my fork, pushed a change, and opened a
-Pull Request to the original repository:
-https://github.com/octocat/Spoon-Knife/pull/42502
+I also practiced the fork-based collaboration workflow. I forked `octocat/Spoon-Knife`,
+created a branch in my fork, pushed a change to my fork, and opened a Pull Request to the
+original repository: https://github.com/octocat/Spoon-Knife/pull/42502
 
-This shows how contributors work on their own copy of a project and propose changes
-back to the original repository.
+This demonstrates how an external contributor can work on their own copy of a project and
+propose changes back to the original repository through a Pull Request.
 
-## Merge conflict handling
+## Merge Conflict Handling
 
-I created a conflict on purpose. Both `main` and `feature/add-cli-greeting` changed the
-same `return` line in `src/app.py` (`Hello` on the feature branch, `Welcome` on `main`).
+I created a merge conflict on purpose. Both `main` and `feature/add-cli-greeting` changed
+the same `return` line in `src/app.py`. The feature branch used `Hello`, while `main` used
+`Welcome`.
 
-When `git merge feature/add-cli-greeting` reported the conflict, I:
+When I ran `git merge feature/add-cli-greeting`, Git reported a conflict in `src/app.py`.
+I opened the file and found Git conflict markers:
 
-1. Ran `git status` to find the conflicted file.
-2. Opened `src/app.py` and found the `<<<<<<<`, `=======` and `>>>>>>>` markers.
-3. Kept the `Welcome` version and removed all conflict markers.
-4. Staged the file with `git add src/app.py`.
-5. Committed the result as "Resolve merge conflict between main and feature branch".
-6. Pushed the merge to GitHub.
+- `<<<<<<< HEAD`
+- `=======`
+- `>>>>>>> feature/add-cli-greeting`
 
-## GitHub features used
+I kept the `Welcome` version, removed all conflict markers, staged the resolved file with
+`git add src/app.py`, and committed the resolution. I then pushed the merge to GitHub.
 
-- Pull Request #1: merged the farewell feature into `main`.
-- Pull Request #3: added submission evidence and the branch protection screenshot.
-- Issues: tracks a planned task to add unit tests.
-- Releases: `v1.0.0` marks the first stable version.
-- Branch protection: `main` requires a Pull Request before merging.
+## GitHub Features Used
+
+- Pull Request #1 merged the farewell feature into `main`.
+- Pull Request #3 added submission evidence and the branch protection screenshot.
+- Pull Request #4 expanded the README documentation.
+- Issue #2 tracks a planned task to add unit tests.
+- Release `v1.0.0` marks the first stable version.
+- Branch protection requires a Pull Request before changes can be merged into `main`.
