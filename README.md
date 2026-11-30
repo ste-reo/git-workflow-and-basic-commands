@@ -132,9 +132,16 @@ git push -u origin feature/my-change
 
 Then open a PR with the original repository's `main` as the base and
 `<your-account>:feature/my-change` as the compare branch. The [PR #1](https://github.com/ste-reo/git-workflow-and-basic-commands/pull/1)
-above is an in-repository feature-branch example; the separate [fork-based example PR
-#42502](https://github.com/octocat/Spoon-Knife/pull/42502) demonstrates proposing a
-contribution from a fork.
+above is an in-repository feature-branch example. The fork-based contribution is a
+separate cross-repository PR, so its branch is hosted outside this submitted repository:
+
+- PR: [octocat/Spoon-Knife#42502](https://github.com/octocat/Spoon-Knife/pull/42502)
+- Source (my fork): `ste-reo/Spoon-Knife`, branch `docs/add-learner-note`
+- Target (original repository): `octocat/Spoon-Knife`, branch `main`
+- Status: open as of 2026-11-30; this demonstrates opening a PR for review, not a merge.
+
+The merged PR #1 above separately demonstrates merging a feature branch into this
+project's `main`.
 
 ## Merge Conflict Handling
 
