@@ -13,7 +13,11 @@ https://github.com/ste-reo/git-workflow-and-basic-commands/issues/2
 https://github.com/ste-reo/git-workflow-and-basic-commands/releases/tag/v1.0.0
 
 ## Fork-based Pull Request
-https://github.com/octocat/Spoon-Knife/pull/42502
+
+- PR: https://github.com/octocat/Spoon-Knife/pull/42502
+- Source fork: `ste-reo/Spoon-Knife`, branch `docs/add-learner-note`
+- Target repository: `octocat/Spoon-Knife`, branch `main`
+- Status: open as of 2026-11-30 (submitted for review; not a merged PR)
 
 ## Branch protection
 Screenshot: docs/screenshots/branch-protection-main.png
