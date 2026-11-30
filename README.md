@@ -21,75 +21,120 @@ history online.
 
 ## Branching and Feature Work
 
-A branch is an independent line of development in a Git repository. Branching allows
-you to work on a new feature, bug fix, or documentation update without directly
-changing the stable `main` branch.
+A branch is a lightweight, movable name for a commit; it is not a separate copy of the
+entire project. `HEAD` identifies the branch (or commit) currently checked out. Creating
+a feature branch gives new commits a separate history path, so work can be developed
+without moving the stable `main` branch.
 
-In this project, I created a feature branch called `feature/add-cli-greeting`. I used
-this branch to add a farewell message feature to the greeting application.
+This project uses short-lived feature branches for one focused feature, fix, or
+documentation change. The `main` branch is the shared stable branch, and changes reach it
+through Pull Requests rather than direct feature work. The `feature/add-cli-greeting`
+branch was used to add the `farewell()` function and print a farewell after the greeting.
 
-The branching workflow was:
+The feature-branch workflow is:
 
-1. I stayed on the stable `main` branch.
-2. I created a new feature branch with `git checkout -b feature/add-cli-greeting`.
-3. I made changes to `src/app.py`.
-4. I staged the changes with `git add`.
-5. I committed the changes with a descriptive commit message.
-6. I pushed the feature branch to GitHub with `git push -u origin feature/add-cli-greeting`.
-7. I opened a Pull Request to propose merging the feature into `main`.
+```bash
+git switch main
+git pull --ff-only origin main
+git switch -c feature/add-cli-greeting
+# edit and test the feature
+git status
+git add src/app.py
+git commit -m "Add farewell message feature"
+git push -u origin feature/add-cli-greeting
+```
 
-Feature branches keep unfinished or experimental work separate from `main`. This means
-`main` can remain stable while new functionality is being developed. After the feature
-is reviewed and merged, the feature branch can be deleted.
+`git switch -c` creates the branch and checks it out. The index is the staging area:
+`git add` selects the exact changes for the next snapshot, and `git commit` records those
+staged changes in local history. Reviewing `git status` before staging and committing
+helps keep commits focused. `-u` sets the remote tracking branch on the first push, so
+later `git push` and `git pull` know which remote branch to use. After the Pull Request
+is merged, switch back to `main`, pull its updated history, and delete the feature branch
+when it is no longer needed.
 
 ## Remote Sync and GitHub Push
 
-A remote repository is a version of the project stored on GitHub. In this project, the
-remote repository is called `origin`.
+The working tree contains checked-out files, the index contains changes selected for the
+next commit, and the local repository stores committed history. A remote is a named
+GitHub repository URL; `origin` is this project's remote. A remote-tracking branch such
+as `origin/main` is Git's local record of the branch last observed on that remote. It is
+updated by fetching, not by editing it directly.
 
-`git push` sends local commits from the local repository to GitHub. Before pushing, the
-changes must first be committed locally. A push does not upload unsaved or unstaged
-changes; it uploads commits that already exist in the local Git history.
+`git push` sends committed local history to the remote. It does not send uncommitted
+working-tree edits or staged-but-uncommitted changes. Push a feature branch to make its
+commits available for a Pull Request:
 
-`git pull` downloads new commits from GitHub and updates the local branch. This keeps
-the local repository synchronized with the remote repository. I used `git pull origin main`
-after merging Pull Requests on GitHub so that my local `main` branch contained the latest
-changes.
+```bash
+git push -u origin feature/add-cli-greeting
+```
 
-`git fetch` downloads changes from the remote repository but does not automatically merge
-them into the local branch. `git status` shows whether the local branch is ahead of,
-behind, or in sync with its remote counterpart.
+`git fetch origin` downloads remote branch and commit information but leaves the current
+branch and working files unchanged. This lets you inspect incoming work before integrating
+it. `git pull` fetches and then integrates the selected remote branch into the current
+branch (by merge or rebase, depending on configuration). For the simple update after a
+PR merge, `git pull --ff-only origin main` updates local `main` only when it can move
+forward without creating a merge commit; if local and remote histories have diverged, it
+stops so the difference can be inspected and handled deliberately.
 
-In this project, I pushed feature branches and documentation updates to GitHub. After
-merging Pull Requests, I pulled the updated `main` branch locally to ensure that my local
-copy matched the remote repository.
+Useful checks before and after syncing are:
+
+```bash
+git remote -v
+git fetch origin
+git status -sb
+git log --oneline --graph --decorate --all
+```
+
+`git status -sb` indicates whether the current branch is ahead of, behind, or has
+diverged from its tracking branch. In this project, feature and documentation commits
+were pushed to GitHub; after each Pull Request merge, local `main` was synchronized with
+the updated remote branch.
 
 ## Pull Request and Collaboration Workflow
 
-A Pull Request (PR) is a request to merge changes from one branch into another branch.
-It is commonly used to propose changes from a feature branch into the `main` branch.
+A Pull Request (PR) proposes integrating commits from a source branch into a target
+branch. On GitHub, the **base** is the destination and the **compare/head** is the branch
+containing the proposed changes. A PR does not itself change `main`; it provides a place
+to discuss the diff, review individual files, request or make changes, and run any
+configured checks before a maintainer merges it. Keeping this review step between feature
+work and `main` makes the change and its history visible to collaborators.
 
-A Pull Request allows collaborators to review the changes before they are merged. Reviewers
-can inspect the changed files, leave comments, suggest improvements, request changes, and
-approve the work. This makes collaboration safer because changes are discussed before they
-become part of the main project.
+For this project, the collaboration workflow was:
 
-In this project, I used the following Pull Request workflow:
+1. Create a focused feature branch from an up-to-date `main`.
+2. Make and test the change; stage only its relevant files and commit it with a
+   descriptive message.
+3. Push the branch to GitHub so collaborators can access the commits.
+4. Open a PR with `main` as the base and the feature branch as the compare branch.
+5. Inspect the PR diff and discussion, address requested changes with additional commits,
+   and confirm applicable checks before merging.
+6. Merge the reviewed PR, then synchronize local `main` and remove the finished branch.
 
-1. Created a feature branch.
-2. Made and committed changes on the feature branch.
-3. Pushed the feature branch to GitHub.
-4. Opened a Pull Request from `feature/add-cli-greeting` into `main`.
-5. Reviewed the changed files in the Pull Request.
-6. Merged the Pull Request into `main`.
-7. Pulled the updated `main` branch locally.
+The merged [PR #1](https://github.com/ste-reo/git-workflow-and-basic-commands/pull/1)
+shows this process: `feature/add-cli-greeting` proposed the farewell-message change into
+`main`. GitHub PRs preserve the review and merge record, while the commit history records
+the resulting project snapshots.
 
-I also practiced the fork-based collaboration workflow. I forked `octocat/Spoon-Knife`,
-created a branch in my fork, pushed a change to my fork, and opened a Pull Request to the
-original repository: https://github.com/octocat/Spoon-Knife/pull/42502
+For work in a repository where contributors do not have push access, use the
+fork-and-pull-request model. A fork is a GitHub-hosted copy under the contributor's
+account. The contributor clones their fork, adds the original repository as `upstream`,
+and pushes a branch to their fork (`origin`):
 
-This demonstrates how an external contributor can work on their own copy of a project and
-propose changes back to the original repository through a Pull Request.
+```bash
+git clone https://github.com/<your-account>/<repository>.git
+cd <repository>
+git remote add upstream https://github.com/<original-owner>/<repository>.git
+git fetch upstream
+git switch -c feature/my-change upstream/main
+# make, stage, and commit the change
+git push -u origin feature/my-change
+```
+
+Then open a PR with the original repository's `main` as the base and
+`<your-account>:feature/my-change` as the compare branch. The [PR #1](https://github.com/ste-reo/git-workflow-and-basic-commands/pull/1)
+above is an in-repository feature-branch example; the separate [fork-based example PR
+#42502](https://github.com/octocat/Spoon-Knife/pull/42502) demonstrates proposing a
+contribution from a fork.
 
 ## Merge Conflict Handling
 
@@ -109,9 +154,15 @@ I kept the `Welcome` version, removed all conflict markers, staged the resolved 
 
 ## GitHub Features Used
 
-- Pull Request #1 merged the farewell feature into `main`.
-- Pull Request #3 added submission evidence and the branch protection screenshot.
-- Pull Request #4 expanded the README documentation.
-- Issue #2 tracks a planned task to add unit tests.
-- Release `v1.0.0` marks the first stable version.
-- Branch protection requires a Pull Request before changes can be merged into `main`.
+- [Pull Request #1](https://github.com/ste-reo/git-workflow-and-basic-commands/pull/1)
+  merged the farewell feature into `main`.
+- [Pull Request #3](https://github.com/ste-reo/git-workflow-and-basic-commands/pull/3)
+  added submission evidence and the branch protection screenshot.
+- [Pull Request #4](https://github.com/ste-reo/git-workflow-and-basic-commands/pull/4)
+  expanded the README documentation.
+- [Issue #2](https://github.com/ste-reo/git-workflow-and-basic-commands/issues/2)
+  tracks a planned task to add unit tests.
+- [Release `v1.0.0`](https://github.com/ste-reo/git-workflow-and-basic-commands/releases/tag/v1.0.0)
+  marks the first stable version.
+- [Branch protection screenshot](docs/screenshots/branch-protection-main.png) documents
+  the rule requiring a Pull Request before changes can be merged into `main`.
