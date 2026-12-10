@@ -9,6 +9,14 @@ https://github.com/ste-reo/git-workflow-and-basic-commands/pull/1
 ## Issue
 https://github.com/ste-reo/git-workflow-and-basic-commands/issues/2
 
+Issue #2 (unit tests) was closed by merged PR #8.
+
+## Additional merged Pull Request
+https://github.com/ste-reo/git-workflow-and-basic-commands/pull/8
+
+PR #8 added unit and CLI tests, GitHub Actions validation, and documentation
+for the test workflow.
+
 ## Release
 https://github.com/ste-reo/git-workflow-and-basic-commands/releases/tag/v1.0.0
 
