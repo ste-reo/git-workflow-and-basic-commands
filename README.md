@@ -5,11 +5,52 @@ setup, initial commits, branching, feature development, remote synchronization,
 GitHub pushes, Pull Requests, collaboration, merge conflicts, Issues, Releases,
 and branch protection.
 
+## Assignment Coverage
+
+| Task | Implementation evidence |
+|---|---|
+| Repository setup and identity | Local repository, GitHub remote, atomic commits, and global/local identity guidance below |
+| Staging and committing | `git add`, staged-diff review, descriptive commit messages, and `git status` |
+| Branch isolation | `feature/*` and `docs/*` branches used for focused work |
+| Conflict resolution | Conflict reproduction, marker removal, resolution commit `b73886c`, and retesting |
+| Fork and PR collaboration | In-repository PR #1 and PR #8; external fork PR `octocat/Spoon-Knife#42502` |
+| Repository hygiene | `.gitignore`, merge workflow, annotated release tag `v1.0.0`, Issues, and branch protection |
+| Testing and CI | Python unit/CLI tests and GitHub Actions workflow |
+
 ## Repository Setup and Initial Commit
+
+### Repository setup concepts
+
+- `git init` creates local repository metadata in `.git/`.
+- `git clone` copies an existing GitHub repository and configures `origin`.
+- `git remote -v` confirms the remote repository URLs.
+- `git status` compares the working tree, index, and current branch.
+- `git log` displays committed snapshots and merge history.
+- `git add` moves selected changes into the index.
+- `git commit` creates an immutable snapshot with the configured Git identity.
+- `git push` sends commits and branch references to a remote.
+- `git pull` fetches and integrates remote changes, or it stops with `--ff-only`
+  when local and remote histories cannot be safely fast-forwarded.
 
 I created a local Git repository and initialized it with `git init`. I then created
 the project files, staged them with `git add`, and recorded the first snapshot with
 `git commit`.
+
+### Configure Git identity
+
+Configure an identity once per machine for commits attributed to the correct user:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global --get user.name
+git config --global --get user.email
+```
+
+Use the name and email associated with the GitHub account. `git config --local`
+can override these values for one repository when a separate identity is required.
+The identity affects commit attribution; it does not authenticate GitHub pushes.
+GitHub authentication can be verified separately with `gh auth status`.
 
 The initial commit included the project README, a Python application entry point,
 and a `.gitignore` file. The `.gitignore` prevents unnecessary files such as Python
@@ -26,6 +67,17 @@ identifies the currently checked-out branch or commit. A feature branch gives on
 change its own commits while `main` remains the shared integration branch. This repository
 uses short-lived branches named by purpose, such as `feature/add-cli-greeting` or
 `docs/fork-pr-evidence`.
+
+### Branching concepts
+
+- `main` is the stable integration branch.
+- A feature branch isolates implementation work from `main`.
+- `git switch -c` creates and checks out a branch.
+- A commit belongs to the branch currently checked out.
+- `git branch -a` lists local and remote-tracking branches.
+- `git merge-base` identifies the common base of two histories.
+- A short-lived branch should be deleted after its Pull Request is merged.
+- Branch protection prevents bypassing review and integration rules on `main`.
 
 ### Start isolated work
 
@@ -89,8 +141,9 @@ python -m unittest discover -s tests -v
 
 GitHub Actions runs the same command on pushes to `main` and on pull requests
 targeting `main`. The workflow fails when any test fails. To enforce the check
-before merging, configure the `Python tests / test` status check as required in
-the repository's branch protection or ruleset settings.
+before merging, enable a branch protection rule for `main` that requires the
+`Python tests / test` status check. Requiring a check prevents a merge when the
+workflow fails or is still running.
 
 ## Remote Sync and GitHub Push
 
@@ -99,6 +152,16 @@ next commit, and the local repository stores committed history. A remote is a na
 GitHub repository URL; `origin` is this project's remote. A remote-tracking branch such
 as `origin/main` is Git's local record of the branch last observed on that remote. It is
 updated by fetching, not by editing it directly.
+
+### Remote synchronization concepts
+
+- `git fetch` downloads objects and updates remote-tracking references.
+- `git pull --ff-only` fast-forwards local `main` without creating an unintended merge commit.
+- `git push` sends committed branch history to the remote.
+- `git push -u` also sets the upstream tracking relationship.
+- `git status -sb` compares local and remote-tracking branch positions.
+- `git log --oneline --graph --decorate --all` visualizes branches and merges.
+- Fetching does not replace working-tree changes or stage files.
 
 `git push` sends committed local history to the remote. It does not send uncommitted
 working-tree edits or staged-but-uncommitted changes. Push a feature branch to make its
@@ -274,4 +337,6 @@ uncommitted work.
 - [Release `v1.0.0`](https://github.com/ste-reo/git-workflow-and-basic-commands/releases/tag/v1.0.0)
   marks the first stable version.
 - [Branch protection screenshot](docs/screenshots/branch-protection-main.png) documents
-  the rule requiring a Pull Request before changes can be merged into `main`.
+  the historical `main` branch rule requiring a Pull Request before changes are
+  merged. Repository administrators should also require the `Python tests / test`
+  status check and at least one approving review for stronger protection.

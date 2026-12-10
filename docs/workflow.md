@@ -116,3 +116,17 @@ python -m unittest discover -s tests -v
 GitHub Actions runs this command for pushes to `main` and PRs targeting `main`.
 A failed test makes the workflow fail. Repository administrators can require
 the `Python tests / test` status check in branch protection settings.
+
+## Git identity and authentication
+
+Set the author identity once per development machine:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global --get user.name
+git config --global --get user.email
+```
+
+Use repository-local configuration only when a project requires a different
+identity. Verify GitHub authentication separately with `gh auth status`.
