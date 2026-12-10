@@ -1,5 +1,8 @@
 # Submission evidence
 
+Use the [evaluator guide](evaluator-guide.md) for a concise requirement-to-evidence
+index.
+
 ## Repository
 https://github.com/ste-reo/git-workflow-and-basic-commands
 

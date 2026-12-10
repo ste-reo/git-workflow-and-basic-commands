@@ -5,17 +5,25 @@ setup, initial commits, branching, feature development, remote synchronization,
 GitHub pushes, Pull Requests, collaboration, merge conflicts, Issues, Releases,
 and branch protection.
 
-## Assignment Coverage
+## Evaluator Quick Index
 
-| Task | Implementation evidence |
+Start with these direct links; the sections below explain the implementation.
+
+| Requirement | Evidence |
 |---|---|
-| Repository setup and identity | Local repository, GitHub remote, atomic commits, and global/local identity guidance below |
-| Staging and committing | `git add`, staged-diff review, descriptive commit messages, and `git status` |
-| Branch isolation | `feature/*` and `docs/*` branches used for focused work |
-| Conflict resolution | Conflict reproduction, marker removal, resolution commit `b73886c`, and retesting |
-| Fork and PR collaboration | In-repository PR #1 and PR #8; external fork PR `octocat/Spoon-Knife#42502` |
-| Repository hygiene | `.gitignore`, merge workflow, annotated release tag `v1.0.0`, Issues, and branch protection |
-| Testing and CI | Python unit/CLI tests and GitHub Actions workflow |
+| Public repository | [GitHub repository](https://github.com/ste-reo/git-workflow-and-basic-commands) |
+| Repository setup and identity | [Repository setup and identity](#repository-setup-and-initial-commit) |
+| Staging and atomic commits | [Commit workflow](#review-stage-and-commit-focused-changes) |
+| Branch isolation | [Feature branch example: PR #1](https://github.com/ste-reo/git-workflow-and-basic-commands/pull/1) |
+| Merge conflict resolution | [Resolution commit `b73886c`](https://github.com/ste-reo/git-workflow-and-basic-commands/commit/b73886ca868cbaf393dfdfc6dd4ad47f6bab2ce7) |
+| Pull Request collaboration | [Merged PR #1](https://github.com/ste-reo/git-workflow-and-basic-commands/pull/1), [PR #8](https://github.com/ste-reo/git-workflow-and-basic-commands/pull/8), [PR #9](https://github.com/ste-reo/git-workflow-and-basic-commands/pull/9), [PR #10](https://github.com/ste-reo/git-workflow-and-basic-commands/pull/10) |
+| Fork-and-PR workflow | [Fork-based PR](https://github.com/octocat/Spoon-Knife/pull/42502) and [fork workflow instructions](#for-repositories-where-a-contributor-cannot-push-branches-to-the-original-repository) |
+| Issue tracking | [Issue #2](https://github.com/ste-reo/git-workflow-and-basic-commands/issues/2) |
+| Release and tag | [Release `v1.0.0`](https://github.com/ste-reo/git-workflow-and-basic-commands/releases/tag/v1.0.0) |
+| Branch protection | [Branch protection screenshot](docs/screenshots/branch-protection-main.png) |
+| Automated tests and CI | [Test workflow](.github/workflows/tests.yml), [unit and CLI tests](tests/test_app.py) |
+| Submission evidence summary | [Submission evidence](docs/submission-evidence.md) |
+| Evaluator guide | [One-page evaluator guide](docs/evaluator-guide.md) |
 
 ## Repository Setup and Initial Commit
 
