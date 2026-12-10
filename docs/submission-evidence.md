@@ -17,6 +17,12 @@ https://github.com/ste-reo/git-workflow-and-basic-commands/pull/8
 PR #8 added unit and CLI tests, GitHub Actions validation, and documentation
 for the test workflow.
 
+## Documentation Pull Request
+https://github.com/ste-reo/git-workflow-and-basic-commands/pull/9
+
+PR #9 expanded the branching, PR collaboration, fork, conflict-resolution, and
+remote-synchronization documentation.
+
 ## Release
 https://github.com/ste-reo/git-workflow-and-basic-commands/releases/tag/v1.0.0
 
