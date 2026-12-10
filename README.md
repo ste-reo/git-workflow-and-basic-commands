@@ -52,6 +52,23 @@ later `git push` and `git pull` know which remote branch to use. After the Pull 
 is merged, switch back to `main`, pull its updated history, and delete the feature branch
 when it is no longer needed.
 
+## Testing and Continuous Integration
+
+The application has dependency-free unit tests for `greet()` and `farewell()`,
+including normal and empty-string inputs. Command-line tests verify both the
+default name and a supplied name.
+
+Run the test suite locally with Python 3:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions runs the same command on pushes to `main` and on pull requests
+targeting `main`. The workflow fails when any test fails. To enforce the check
+before merging, configure the `Python tests / test` status check as required in
+the repository's branch protection or ruleset settings.
+
 ## Remote Sync and GitHub Push
 
 The working tree contains checked-out files, the index contains changes selected for the
@@ -168,7 +185,7 @@ I kept the `Welcome` version, removed all conflict markers, staged the resolved 
 - [Pull Request #4](https://github.com/ste-reo/git-workflow-and-basic-commands/pull/4)
   expanded the README documentation.
 - [Issue #2](https://github.com/ste-reo/git-workflow-and-basic-commands/issues/2)
-  tracks a planned task to add unit tests.
+  tracks the addition of unit tests for the greeting functions.
 - [Release `v1.0.0`](https://github.com/ste-reo/git-workflow-and-basic-commands/releases/tag/v1.0.0)
   marks the first stable version.
 - [Branch protection screenshot](docs/screenshots/branch-protection-main.png) documents
